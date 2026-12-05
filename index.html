@@ -25,8 +25,12 @@
                 <p> Hi! I am a final year PhD student in Computer Science at <a href="https://iiis.tsinghua.edu.cn/"> Tsinghua University</a>, advised by Prof. <a href="https://cjy1992.github.io/">Jianyu Chen</a>.
                 I received my bachelor's degree in EE also from<a href="https://www.ee.tsinghua.edu.cn/"> Tsinghua University</a> in 2022 .
                 From March 2025 to Jan. 2026, I was fortunate to visit <a href="https://irislab.stanford.edu/">Stanford University</a> and work with Prof. <a href="https://ai.stanford.edu/~cbfinn/">Chelsea Finn</a>, founder of <a href="https://www.physicalintelligence.company/">Physical Intelligence</a>.
-                <p> 
-                My research focuses on building <em><strong>Physical AI</strong></em> that can learn and perform a wide range of tasks in the real world. I explore how pretrained foundation models can enable scalable learning and generalization, with a focus on <strong>vision-language-action</strong> policies and <strong>video-model-based policies</strong>.
+                <p>My research focuses on building <em><strong>Physical AI</strong></em> that can perform a wide range of tasks in the real world. My representative works includes:</p>
+                <ul class="research-directions">
+                  <li>Scaling up world-action model training with hundreds of thousands of hours of manipulation videos (<a class="research-work" href="https://arxiv.org/abs/2412.14803"><strong>VPP</strong></a>, <a class="research-work" href="https://arxiv.org/abs/2610.10270"><strong>VPP2</strong></a>).</li>
+                  <li>Learning a controllable world model to simulate robot manipulation (<a class="research-work" href="https://arxiv.org/abs/2510.10125"><strong>Ctrl-World</strong></a>).</li>
+                  <li>Currently, I am also training robot-use agents to bring the intelligence of LLMs into the physical world (<a class="research-work" href="https://arxiv.org/abs/2612.06021"><strong>Fast-RUA</strong></a>).</li>
+                </ul>
                 
                 
                 <!-- To this end, I have explored <strong>VLM-based VLA Policy</strong> and <strong>Video-model-based Policy</strong>. Previously, I also do research on LLM agent and RL. -->
@@ -77,15 +81,15 @@
     <h2>Selected Research <span class="section-note">(* indicates equal contribution)</span></h2>
 
     <div class="publication-filter" role="tablist" aria-label="Publication categories">
-      <button class="publication-filter-btn active" type="button" data-target="video-world-model" aria-selected="true">Video World Model</button>
-      <button class="publication-filter-btn" type="button" data-target="vla" aria-selected="false">Vision-Language-Action Model</button>
-      <button class="publication-filter-btn" type="button" data-target="llm-agent" aria-selected="false">LLM Agent</button>
-      <button class="publication-filter-btn" type="button" data-target="reinforcement-learning" aria-selected="false">Reinforcement Learning</button>
+      <button class="publication-filter-btn active" type="button" role="tab" id="tab-llm-agent" aria-controls="panel-llm-agent" tabindex="0" data-target="llm-agent" aria-selected="true">LLM Agent / Robot-Use Agent</button>
+      <button class="publication-filter-btn" type="button" role="tab" id="tab-video-world-model" aria-controls="panel-video-world-model" tabindex="-1" data-target="video-world-model" aria-selected="false">Video World Model</button>
+      <button class="publication-filter-btn" type="button" role="tab" id="tab-vla" aria-controls="panel-vla" tabindex="-1" data-target="vla" aria-selected="false">VLA Model</button>
+      <button class="publication-filter-btn" type="button" role="tab" id="tab-reinforcement-learning" aria-controls="panel-reinforcement-learning" tabindex="-1" data-target="reinforcement-learning" aria-selected="false">Whole-body Control</button>
     </div>
 
-    <div class="publication-panel active" data-category="video-world-model">
+    <div class="publication-panel" id="panel-video-world-model" role="tabpanel" aria-labelledby="tab-video-world-model" data-category="video-world-model">
 
-          
+
     <!-- <h3><span class="highlight"> Video World Models:</span></h3> -->
 
     <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
@@ -118,7 +122,53 @@
         /
         <a href="https://www.xiaohongshu.com/discovery/item/6aca271d00000000180175bf?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABsKLJIB9JF687WlsPYgp4nvyKt06Vy9OUaNFa4zFtg5o=&amp;xsec_source=pc_share">REDnote</a>
         <p></p>
-        VPP2 is our large-scale effort to train WAM. It outperforms Cosmos3-64B by 11% on instruction-following tasks in open-ended video prediction and, after post-training, ranks #1 on the RoboDojo Benchmark (as of October 2026).
+        <span class="recommendation-badge">Highly Recommended</span> VPP2 is our large-scale effort to train WAM. It outperforms Cosmos3-64B by 11% on instruction-following tasks in open-ended video prediction and, after post-training, ranks #1 on the RoboDojo Benchmark (as of October 2026).
+      </td>
+    </tr>
+
+    <tr onmouseout="nuvo_stop()" onmouseover="nuvo_start()">
+      <td style="padding:10px;width:35%;vertical-align:top">
+        <div class="one" style="width: 100%;">
+          <div class="two" id='nuvo_image' style="width: 100%;"><video  width=100% muted autoplay loop>
+          <source src="images/ctrl.jpg">
+          Your browser does not support the video tag.
+          </video></div>
+          <img src='images/ctrl.jpg' width=100%>
+        </div>
+        <script type="text/javascript">
+          function nuvo_start() {
+            document.getElementById('nuvo_image').style.opacity = "1";
+          }
+
+          function nuvo_stop() {
+            document.getElementById('nuvo_image').style.opacity = "0";
+          }
+          nuvo_stop()
+        </script>
+      </td>
+      <td style="padding:10px;width:65%;vertical-align:top">
+        <a href="https://ctrl-world.github.io/">
+          <span class="papertitle">Ctrl-World: A Controllable Generative World Model for Robot Manipulation</span>
+        </a>
+        <br>
+        <strong>Yanjiang Guo*</strong>, Lucy Xiaoyang Shi*, Jianyu Chen, Chelsea Finn
+
+        <br>
+        <!-- International Conference on Learning Representations (ICLR), 2026 -->
+        <em>International Conference on Learning Representations <strong>(ICLR)</strong>, 2026</em>
+
+        <br>
+        <a href="https://ctrl-world.github.io/">project page</a>
+        /
+        <a href="https://github.com/Robert-gyj/Ctrl-World">code</a>
+        /
+        <a href="https://ctrl-world.github.io/">arxiv</a>
+        /
+        <a href="https://x.com/GYanjiang/status/1981580263194034331">twitter</a>
+
+        <p></p>
+        <span class="recommendation-badge">Highly Recommended</span> We train a controllable generative world model that can be used to evaluate and improve SOTA generalist robot policy.
+
       </td>
     </tr>
 
@@ -162,52 +212,6 @@
         <a href="https://x.com/chelseabfinn/status/2023859430862057581">twitter</a>
         <p></p>
         We iteratively improve VLA and action-conditioned world model.
-      </td>
-    </tr>
-
-    <tr onmouseout="nuvo_stop()" onmouseover="nuvo_start()">
-      <td style="padding:10px;width:35%;vertical-align:top">
-        <div class="one" style="width: 100%;">
-          <div class="two" id='nuvo_image' style="width: 100%;"><video  width=100% muted autoplay loop>
-          <source src="images/ctrl.jpg">
-          Your browser does not support the video tag.
-          </video></div>
-          <img src='images/ctrl.jpg' width=100%>
-        </div>
-        <script type="text/javascript">
-          function nuvo_start() {
-            document.getElementById('nuvo_image').style.opacity = "1";
-          }
-
-          function nuvo_stop() {
-            document.getElementById('nuvo_image').style.opacity = "0";
-          }
-          nuvo_stop()
-        </script>
-      </td>
-      <td style="padding:10px;width:65%;vertical-align:top">
-        <a href="https://ctrl-world.github.io/">
-          <span class="papertitle">Ctrl-World: A Controllable Generative World Model for Robot Manipulation</span>
-        </a>
-        <br>
-        <strong>Yanjiang Guo*</strong>, Lucy Xiaoyang Shi*, Jianyu Chen, Chelsea Finn
-
-        <br>
-        <!-- International Conference on Learning Representations (ICLR), 2026 -->
-        <em>International Conference on Learning Representations <strong>(ICLR)</strong>, 2026</em>
-        
-        <br>
-        <a href="https://ctrl-world.github.io/">project page</a>
-        /
-        <a href="https://github.com/Robert-gyj/Ctrl-World">code</a>
-        /
-        <a href="https://ctrl-world.github.io/">arxiv</a>
-        /
-        <a href="https://x.com/GYanjiang/status/1981580263194034331">twitter</a>
-
-        <p></p>
-        We train a controllable generative world model that can be used to evaluate and improve SOTA generalist robot policy. 
-
       </td>
     </tr>
 
@@ -261,7 +265,7 @@
           <!-- Notably, our generalist policy solves over 100+ dexterous hand manipulation tasks. -->
 
       </td>
-    
+
 
     </tr>
 
@@ -311,11 +315,12 @@
       </td>
     </tr>
 
-    </tbody></table>
+
+</tbody></table>
 
     </div>
 
-    <div class="publication-panel" data-category="vla">
+    <div class="publication-panel" id="panel-vla" role="tabpanel" aria-labelledby="tab-vla" data-category="vla">
 
     <!-- <h3><span class="highlight">Vison-Language-Action Models:</span></h3> -->
 
@@ -635,51 +640,80 @@
 
   </div>
 
-  <div class="publication-panel" data-category="llm-agent">
+  <div class="publication-panel active" id="panel-llm-agent" role="tabpanel" aria-labelledby="tab-llm-agent" data-category="llm-agent">
 
 
     <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
 
-    <tr onmouseout="bog_stop()" onmouseover="bog_start()">
+    <tr id="fast-rua">
       <td style="padding:10px;width:35%;vertical-align:top">
-        <div class="one" style="width: 100%;">
-          <div class="two" id='bog_image' style="width: 100%;"><video  width=100% muted autoplay loop>
-            <source src="images/ProCeedRL.jpg">
-            Your browser does not support the video tag.
-            </video></div>
-            <!-- <video src='images/doremi_clip.mp4' type="video/mp4" width=100%></video> -->
-            <img src='images/ProCeedRL.jpg' width=100%>
-        </div>
-        <script type="text/javascript">
-          function bog_start() {
-            document.getElementById('bog_image').style.opacity = "1";
-          }
-
-          function bog_stop() {
-            document.getElementById('bog_image').style.opacity = "0";
-          }
-          bog_stop()
-        </script>
+        <a href="https://roboterax.github.io/Fast-RUA/">
+          <img src="images/fastrua3.jpg" alt="Fast-RUA: real-time robot-use agent overview" style="width:100%;height:auto;display:block;" loading="lazy">
+        </a>
       </td>
       <td style="padding:10px;width:65%;vertical-align:top">
-        <a href="https://arxiv.org/pdf/2604.02006">
-          <span class="papertitle">ProCeedRL: Process Critic with Exploratory Demonstration Reinforcement Learning for LLM Agentic Reasoning</span>
+        <a href="https://roboterax.github.io/Fast-RUA/">
+          <span class="papertitle">Fast-RUA: Post-Training a Real-Time Robot-Use Agent</span>
         </a>
         <br>
-        Jingyue Gao, <strong>Yanjiang Guo</strong> , Xiaoshuai Chen, Jianyu Chen
+        <strong>Yanjiang Guo*</strong>, Haodong Yan*, Zhide Zhong*, Tun Ban, Xiang Ji, Chenxin Liu, Yichen Liu, Qingzhou Lu, Yibo Ma, Chengming Shi, Qingyuan Yang, Puzhen Yuan, Shunkai Zhou, Xiang Zhu, Haoang Li, Jianyu Chen
         <br>
-        <!-- <strong><em>IROS</em>, 2024</strong> -->
-         <em>Annual Meeting of the Association for Computational Linguistics  (<strong>ACL</strong>), 2026</em>
+        <em>Preprint, 2026</em>
         <br>
-        <a href="https://arxiv.org/pdf/2604.02006">arXiv</a>
-        <p></p>
-        <p>
-           Guided RL for LLM agentic reasoning.
-        </p>
+        <a href="https://roboterax.github.io/Fast-RUA/">project page</a>
+        /
+        <a href="https://roboterax.github.io/Fast-RUA/">code</a>
+        /
+        <a href="https://arxiv.org/abs/2612.06021">arXiv</a>
+        <p><span class="recommendation-badge">Highly Recommended</span> We aim to develop a robot-use agent that runs locally in real time while maintaining performance.</p>
       </td>
     </tr>
 
+    <tr id="code-as-dagger">
+      <td style="padding:10px;width:35%;vertical-align:top">
+        <img src="images/code_as_dagger.jpg" alt="Code as DAgger project overview" width="1550" height="758" style="width:100%;height:auto;display:block;" loading="lazy">
+      </td>
+      <td style="padding:10px;width:65%;vertical-align:top">
+        <a href="https://openreview.net/">
+          <span class="papertitle">Code as DAgger: Teaching Robot Policies to Recover through Agentic Coding</span>
+        </a>
+        <br>
+        Shunkai Zhou*,
+        Puzhen Yuan*,
+        <strong>Yanjiang Guo*</strong>,
+        Yingdian Cao,
+        Jianyu Chen,
+        Hongbin Zha
+        <br>
+        <em>Preprint, 2026</em>
+        <br>
+        <a href="https://openreview.net/">project page</a> / <a href="https://openreview.net/">arXiv</a>
+        <p>We use an agent to generate code that actively perturbs policy rollouts and collects recovery data from the resulting states.</p>
+      </td>
+    </tr>
 
+    <tr id="hitch">
+      <td style="padding:10px;width:35%;vertical-align:top">
+        <a href="https://hitch.axell.top/">
+          <img src="images/hitch2.jpg" alt="HITCH: a humanoid carries a box between tables through a whole-body harness" style="width:100%;height:auto;display:block;" loading="lazy">
+        </a>
+      </td>
+      <td style="padding:10px;width:65%;vertical-align:top">
+        <a href="https://hitch.axell.top/">
+          <span class="papertitle">HITCH: Teaching a Vision-Language Model to Operate a Humanoid through a Whole-Body Harness</span>
+        </a>
+        <br>
+        Qingzhou Lu*, Chenxin Liu*, Xinming Wang*, Liu Cao, <strong>Yanjiang Guo</strong>, Mengdi Xu, Jianyu Chen
+        <br>
+        <em>Preprint, 2026</em>
+        <br>
+        <a href="https://hitch.axell.top/">project page</a>
+        /
+        <a href="https://arxiv.org/abs/2611.08039">arXiv</a>
+        <p></p>
+        We teach a vision-language model to operate a humanoid through a whole-body harness, enabling transfer to new tasks and real-world scenes without real-world training data.
+      </td>
+    </tr>
 
     <tr onmouseout="bog_stop()" onmouseover="bog_start()">
       <td style="padding:10px;width:35%;vertical-align:top">
@@ -721,11 +755,52 @@
         </p>
       </td>
     </tr>
+
+
+
+    <tr onmouseout="bog_stop()" onmouseover="bog_start()">
+      <td style="padding:10px;width:35%;vertical-align:top">
+        <div class="one" style="width: 100%;">
+          <div class="two" id='bog_image' style="width: 100%;"><video  width=100% muted autoplay loop>
+            <source src="images/ProCeedRL.jpg">
+            Your browser does not support the video tag.
+            </video></div>
+            <!-- <video src='images/doremi_clip.mp4' type="video/mp4" width=100%></video> -->
+            <img src='images/ProCeedRL.jpg' width=100%>
+        </div>
+        <script type="text/javascript">
+          function bog_start() {
+            document.getElementById('bog_image').style.opacity = "1";
+          }
+
+          function bog_stop() {
+            document.getElementById('bog_image').style.opacity = "0";
+          }
+          bog_stop()
+        </script>
+      </td>
+      <td style="padding:10px;width:65%;vertical-align:top">
+        <a href="https://arxiv.org/pdf/2604.02006">
+          <span class="papertitle">ProCeedRL: Process Critic with Exploratory Demonstration Reinforcement Learning for LLM Agentic Reasoning</span>
+        </a>
+        <br>
+        Jingyue Gao, <strong>Yanjiang Guo</strong> , Xiaoshuai Chen, Jianyu Chen
+        <br>
+        <!-- <strong><em>IROS</em>, 2024</strong> -->
+         <em>Annual Meeting of the Association for Computational Linguistics  (<strong>ACL</strong>), 2026</em>
+        <br>
+        <a href="https://arxiv.org/pdf/2604.02006">arXiv</a>
+        <p></p>
+        <p>
+           Guided RL for LLM agentic reasoning.
+        </p>
+      </td>
+    </tr>
     
     </tbody></table>
   </div>
 
-  <div class="publication-panel" data-category="reinforcement-learning">
+  <div class="publication-panel" id="panel-reinforcement-learning" role="tabpanel" aria-labelledby="tab-reinforcement-learning" data-category="reinforcement-learning">
     <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
 
     <tr id="heft">
@@ -874,6 +949,7 @@
             var isActive = button.getAttribute('data-target') === target;
             button.classList.toggle('active', isActive);
             button.setAttribute('aria-selected', String(isActive));
+            button.setAttribute('tabindex', isActive ? '0' : '-1');
           });
         }
 
@@ -881,9 +957,22 @@
           button.addEventListener('click', function () {
             showCategory(button.getAttribute('data-target'));
           });
+          button.addEventListener('keydown', function (event) {
+            var index = Array.prototype.indexOf.call(filterButtons, button);
+            var nextIndex;
+            if (event.key === 'ArrowRight') nextIndex = (index + 1) % filterButtons.length;
+            else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + filterButtons.length) % filterButtons.length;
+            else if (event.key === 'Home') nextIndex = 0;
+            else if (event.key === 'End') nextIndex = filterButtons.length - 1;
+            else return;
+            event.preventDefault();
+            var nextButton = filterButtons[nextIndex];
+            showCategory(nextButton.getAttribute('data-target'));
+            nextButton.focus();
+          });
         });
 
-        showCategory('video-world-model');
+        showCategory('llm-agent');
       })();
     </script>
   </body>

@@ -111,13 +111,13 @@ h2 {
 }
 
 .research-work {
-  color: #9b2638;
+  color: #173b5e;
   font-weight: 700;
 }
 
 .research-work:hover,
 .research-work:focus-visible {
-  color: #741b2a;
+  color: #102b46;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
